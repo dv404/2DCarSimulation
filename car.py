@@ -1,6 +1,6 @@
 from config_variables import *
 import pygame as py
-import os
+from pathlib import Path
 from math import *
 from random import random
 from road import *
@@ -27,8 +27,9 @@ class Car:
         img_names = ["yellow_car.png", "red_car.png", "blu_car.png", "green_car.png"]
         name = img_names[floor(random()*len(img_names))%len(img_names)]                
 
-        self.img = py.transform.rotate(py.transform.scale(py.image.load(os.path.join("imgs", name)).convert_alpha(), (120,69)), -90)
-        self.brake_img = py.transform.rotate(py.transform.scale(py.image.load(os.path.join("imgs", "brakes.png")).convert_alpha(), (120,69)), -90)
+        imgs_dir = Path(__file__).resolve().parent / "imgs"
+        self.img = py.transform.rotate(py.transform.scale(py.image.load(imgs_dir / name).convert_alpha(), (120,69)), -90)
+        self.brake_img = py.transform.rotate(py.transform.scale(py.image.load(imgs_dir / "brakes.png").convert_alpha(), (120,69)), -90)
 
     def detectCollision(self, road):
         #get mask

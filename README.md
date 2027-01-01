@@ -22,7 +22,7 @@ python -m pip install pygame==2.6.1 neat-python==0.92 numpy==2.5.5 scipy==1.18.1
 python main.py
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate` instead. A graphical desktop is required for the simulation window. Launch from the repository root so Pygame can locate the bundled `imgs/` sprites. Close the window to stop the simulation.
+On Windows, activate the environment with `.venv\Scripts\activate` instead. A graphical desktop is required for the simulation window. The bundled sprites and NEAT configuration are located relative to the source files, so you can also launch `main.py` by its path from another directory. Close the window to stop the simulation.
 
 ## Source layout
 
@@ -38,3 +38,5 @@ On Windows, activate the environment with `.venv\Scripts\activate` instead. A gr
 ## Verification
 
 A headless smoke test on Python 3.12.16 verified sprite loading, road and car initialization, nine sensor/speed inputs, four neural network outputs, and car movement. The entry point reached generation 0 without an exception during a bounded launch. This is not a full graphical or training-convergence benchmark.
+
+Run the headless sprite-path regression check with `python -m unittest discover -s tests -v` from the repository root. It verifies every car sprite and the brake sprite from both the repository root and an unrelated working directory.
